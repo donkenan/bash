@@ -1,0 +1,20 @@
+[Unit]
+Description=Monitor "test" process every minute
+Documentation=https://github.com/yourname/linux-monitor-test-process
+Requires=network-online.target
+After=network-online.target
+
+[Timer]
+# Первый запуск через 30 секунд после загрузки системы
+OnBootSec=30
+# Последующие запуски — каждые 60 секунд с момента завершения предыдущего
+OnUnitActiveSec=60
+# Если система была выключена и пропустила запланированные запуски — выполнит один раз при старте
+Persistent=true
+# Допустимое отклонение — до 10 секунд (не критично для мониторинга)
+AccuracySec=10s
+# Запускать даже если предыдущий экземпляр ещё не завершился (на всякий случай)
+Unit=monitor-test.service
+
+[Install]
+WantedBy=timers.target
